@@ -1,4 +1,3 @@
-# Working with G10
 This section is dedicated to working with the G10 client.
 
 # Initialization
