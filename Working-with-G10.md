@@ -15,7 +15,7 @@ int main(int argc, const char *argv[])
 
 Now is a great time to make sure your program compiles and executes. 
 
-Next, you must create an instance configuration file. You can configure your own file in your browser [right now](https://github.dev/Jacob-C-Smith/G10-Schema/blob/main/examples/instance/bare%20instance.json) . **Try using autofill**. When you are finished, save the file to your computer. There is also an [instance schema](https://github.com/Jacob-C-Smith/G10-Schema/blob/main/instance-schema.json), if you prefer. Make sure you have at least a ```"name"``` property. Once you have an instance config, you can load it by calling ```g_init```
+Next, you must create an instance configuration file. You can configure your own file in your browser [right now](https://github.dev/Jacob-C-Smith/G10-Schema/blob/main/examples/instance/bare%20instance.json) . **Try using autofill**. When you are finished, save the file to your computer. There is also an [instance schema](https://github.com/Jacob-C-Smith/G10-Schema/blob/main/instance-schema.json), if you prefer. Make sure you have a ```"name"``` property. Once you have an instance config, you can load it by calling ```g_init```
 
 ```c
 
