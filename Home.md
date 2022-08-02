@@ -4,7 +4,7 @@ The G10 Client, henceforth G10, is a game engine for Windows. This wiki exists t
 
 ## Sections
  - [FAQ](https://github.com/Jacob-C-Smith/G10-Vulkan/wiki/FAQ)
- - Working with G10
+ - [Working with G10](https://github.com/Jacob-C-Smith/G10-Vulkan/wiki/Working-with-G10)
  - [Renderer](https://github.com/Jacob-C-Smith/G10-Vulkan/wiki/Renderer)
  - [Input](https://github.com/Jacob-C-Smith/G10-Vulkan/wiki/Input)
  - [Physics](https://github.com/Jacob-C-Smith/G10-Vulkan/wiki/Physics)
