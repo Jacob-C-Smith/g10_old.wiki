@@ -1,10 +1,7 @@
-# AI
-## Observations
-AI has existed in video games for a long time. Perhaps the most simple and widely known example of video game AI is the Goomba from Mario Bros. The Goomba walks forward 
+# Observations
+The Goomba from Mario Bros is an example of a video game AI. The Goomba can do two things. The Goomba can **walk to the left**, and the Goomba can **attack** the player. These actions can be thought of as states. The "run left" state will move the Goomba to the left. The "attack" state will damage the player, and the Goomba will return to the "run left" state. 
 
-## Generalizations
-
-## The FSA
+A more complicated example is the Grunt from the Halo games. The Grunt has many states. The Grunt can be idle, alert, sleeping, suicide bombing, or hiding. 
 
 ```json
 {
@@ -17,6 +14,7 @@ AI has existed in video games for a long time. Perhaps the most simple and widel
     "initial state" : "RUN LEFT"
 }
 ```
+
 Configure an AI in your browser [right now](https://github.dev/Jacob-C-Smith/G10-Schema/blob/main/examples/ai/goomba%20ai.json)
 ```c
 // Initialized data
