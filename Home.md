@@ -12,4 +12,4 @@ The G10 Client, henceforth G10, is a game engine for Windows. This wiki exists t
  - Audio
  - Animation
  - UI
- - AI
+ - [AI](https://github.com/Jacob-C-Smith/G10-Vulkan/wiki/AI)
