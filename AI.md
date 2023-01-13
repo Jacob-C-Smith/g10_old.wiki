@@ -1,7 +1,8 @@
 # Observations
-The Goomba from Mario Bros is an example of a video game AI. The Goomba can do two things. The Goomba can **walk to the left**, and the Goomba can **attack** the player. These actions can be thought of as states. The "run left" state will move the Goomba to the left. The "attack" state will damage the player, and the Goomba will return to the "run left" state. 
+The Goomba from the Mario franchise is an example of a video game AI. The Goomba can do two things. The Goomba can **walk to the left**, and the Goomba can **attack** the player. These actions can be thought of as states. The "run left" state will move the Goomba to the left. The "attack" state will damage the player, after which the Goomba will return to the "run left" state. A more complicated example is the Grunt from the Halo games. The Grunt has many more states. The Grunt can be idle, alert, sleeping, suicide bombing, attacking the player, or hiding. 
 
-A more complicated example is the Grunt from the Halo games. The Grunt has many states. The Grunt can be idle, alert, sleeping, suicide bombing, or hiding. 
+# Generalizing observations into JSON
+It appears that one can describe an automaton by describing its states, and how they will change. Using the AI Schema, one can describe each state of the AI. In the case of a Goomba, one might produce something like this:
 
 ```json
 {
@@ -15,7 +16,30 @@ A more complicated example is the Grunt from the Halo games. The Grunt has many 
 }
 ```
 
-Configure an AI in your browser [right now](https://github.dev/Jacob-C-Smith/G10-Schema/blob/main/examples/ai/goomba%20ai.json)
+If you would like to, reader, you may configure an AI in your browser [right now](https://github.dev/Jacob-C-Smith/G10-Schema/blob/main/examples/ai/goomba%20ai.json). 
+
+When you have configured an AI to your liking, you may add the AI object to the entity, or a path to the AI on the filesystem; For example,
+```json
+{
+    "$schema"       : "https://raw.githubusercontent.com/Jacob-C-Smith/G10-Schema/main/entity-schema.json",
+    "name"          : "Goomba",
+    "parts"         : [
+        ...
+    ],
+    ...
+    ,
+    "ai" : {
+        "$schema"       : "https://raw.githubusercontent.com/Jacob-C-Smith/G10-Schema/main/ai-schema.json",
+        "name"          : "Goomba AI",
+        "states"        : [
+            "RUN LEFT",
+            "ATTACK"
+        ],
+        "initial state" : "RUN LEFT"
+    }
+}
+```
+
 ```c
 // Initialized data
 GXEntity_t *entity = get_entity(instance->active_scene, "entity");
