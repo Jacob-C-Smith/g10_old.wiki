@@ -1,9 +1,10 @@
 # Observations
-The Goomba from the Mario franchise is an example of a video game AI. The Goomba can do two things. The Goomba can **walk to the left**, and the Goomba can **attack** the player. These actions can be thought of as states. The "run left" state will move the Goomba to the left. The "attack" state will damage the player, after which the Goomba will return to the "run left" state. A more complicated example is the Grunt from the Halo games. The Grunt has many more states. The Grunt can be idle, alert, sleeping, suicide bombing, attacking the player, or hiding. 
+The Goomba from the Mario franchise is an example of a video game AI. The Goomba can do two things. The Goomba can **walk to the left**, and the Goomba can **attack** the player. These actions can be thought of as states. The "run left" state will move the Goomba to the left. The "attack" state will damage the player, after which the Goomba will return to the "run left" state. For a more complicated example, one may observe the Grunt from the Halo franchise. The Grunt has many states. The Grunt can be idle, alert, sleeping, suicide bombing, attacking the player, or hiding. A Grunt may be in the "attack" state. If you kill the Elite who is leading the grunt, he will get scared, and enter the "hiding" state. A grunt may be in the "idle" state. If the grunt sees you, it may enter the "attack" state, and so on. It would appear that one can describe any automaton by describing its states, and under which circumstances they will change. This abstraction is as simple as it is powerful.
 
-# Generalizing observations into JSON
-It appears that one can describe an automaton by describing its states, and how they will change. Using the AI Schema, one can describe each state of the AI. In the case of a Goomba, one might produce something like this:
+# Making JSON from observations
+Using the AI Schema, one can define each state of the AI, and what state the AI will start in. In the case of a Goomba, one might produce something like this.
 
+Goomba AI.json :
 ```json
 {
     "$schema"       : "https://raw.githubusercontent.com/Jacob-C-Smith/G10-Schema/main/ai-schema.json",
@@ -16,9 +17,11 @@ It appears that one can describe an automaton by describing its states, and how 
 }
 ```
 
-If you would like to, reader, you may configure an AI in your browser [right now](https://github.dev/Jacob-C-Smith/G10-Schema/blob/main/examples/ai/goomba%20ai.json). 
+If you would like to, reader, you may configure an AI in your browser [right now](https://github.dev/Jacob-C-Smith/G10-Schema/blob/main/examples/ai/goomba%20ai.json). Consider how you want your AI to act, and how you might translate these behaviors into states. Make certain to validate your AI against the [AI Schema](https://raw.githubusercontent.com/Jacob-C-Smith/G10-Schema/main/ai-schema.json). If you are using Visual Studio Code, any validation errors in your JSON can be found as warnings in the "Problems" panel of the IDE.  
 
-When you have configured an AI to your liking, you may add the AI object to the entity, or a path to the AI on the filesystem; For example,
+When you have configured an AI to your liking, you may add to the entity, the AI object, or a path to a file containing the AI JSON on the filesystem. 
+
+Goomba.json :
 ```json
 {
     "$schema"       : "https://raw.githubusercontent.com/Jacob-C-Smith/G10-Schema/main/entity-schema.json",
@@ -27,23 +30,14 @@ When you have configured an AI to your liking, you may add the AI object to the 
         ...
     ],
     ...
-    ,
-    "ai" : {
-        "$schema"       : "https://raw.githubusercontent.com/Jacob-C-Smith/G10-Schema/main/ai-schema.json",
-        "name"          : "Goomba AI",
-        "states"        : [
-            "RUN LEFT",
-            "ATTACK"
-        ],
-        "initial state" : "RUN LEFT"
-    }
+    "ai" : "Goomba AI.json"
 }
 ```
 
 ```c
 // Initialized data
-GXEntity_t *entity = get_entity(instance->active_scene, "entity");
-GXAI_t     *ai     = entity->ai;
+GXEntity_t *p_goomba = get_entity(p_instance->context.scene, "Goomba");
+GXAI_t     *p_ai     = p_goomba->ai;
 
 ...
 
@@ -95,4 +89,3 @@ void goomba_state_run_left ( GXEntity_t *goomba )
 }
 
 ```
-
