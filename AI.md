@@ -1,3 +1,17 @@
+> 1. [Observations](#observations)
+> 
+> 2. [Making JSON from observations](#making-json-from-observations)
+>
+> 3. [Programming the AI](#programming-the-ai)
+>>
+>> 3.1 [Getting the AI](#getting-the-ai)
+>>
+>> 3.2 [Writing state functions](#writing-state-functions)
+>>
+>> 3.3 [Preupdate](#pre-update)
+>>
+>> 3.4 [Setting up AI callbakcs](#setting-up-ai-callbacks)
+
 # Observations
 The Goomba from the Mario franchise is an example of a video game AI. The Goomba can do two things. The Goomba can **walk to the left**, and the Goomba can **attack** the player. These actions can be thought of as states. The "run left" state will move the Goomba to the left. The "attack" state will damage the player, after which the Goomba will return to the "run left" state. For a more complicated example, one may observe the Grunt from the Halo franchise. The Grunt has many states. The Grunt can be idle, alert, sleeping, suicide bombing, attacking the player, or hiding. A Grunt may be in the "attack" state. If you kill the Elite who is leading the grunt, he will get scared, and enter the "hiding" state. A grunt may be in the "idle" state. If the grunt sees you, it may enter the "attack" state, and so on. It would appear that one can describe any automaton by describing its states, and under which circumstances they will change. This abstraction is as simple as it is powerful.
 
@@ -34,58 +48,106 @@ Goomba.json :
 }
 ```
 
+# Programming the AI
+The following details how to program an AI.
+
+## Getting the AI
+One needs a pointer to the AI which they plan to program. The pointer can be retrieved from a GXEntity_t, or via the caching mechanism.
+
 ```c
 // Initialized data
-GXEntity_t *p_goomba = get_entity(p_instance->context.scene, "Goomba");
-GXAI_t     *p_ai     = p_goomba->ai;
-
-...
-
-// Pre AI update
-set_ai_pre_update_callback(ai, &goomba_preupdate);
-
-// AI update
-add_ai_state_callback(ai, "ATTACK", &goomba_state_attack);
-add_ai_state_callback(ai, "RUN LEFT", &goomba_state_run_left);
-
+GXInstance_t *p_instance  = g_get_active_instance();
+GXEntity_t   *p_goomba    = get_entity(p_instance->context.scene, "Goomba");
+GXAI_t       *p_goomba_ai = p_goomba->ai;
+```
+ -or- 
+```c
+// Initialized data
+GXInstance_t *p_instance  = g_get_active_instance();
+GXAI_t       *p_ai        = g_find_ai(p_instance, "Goomba AI");
 ```
 
+The pointer to the AI will be useful in a moment.
+
+## Writing state functions
+With a pointer to the AI, one can start to implement states and preupdate functions. Continuing with the Goomba example, one might implement the "RUN LEFT" and "ATTACK" states like so:
+
 ```c
-void goomba_preupdate ( GXEntity_t *goomba )
+
+// Forward declaration
+void hurt_mario();
+
+void goomba_state_run_left ( GXEntity_t *p_goomba )
 {
 
     // Initialized data
-    GXInstance_t *instance = g_get_active_instance();
-    GXEntity_t   *mario    = get_entity(instance->active_scene, "Mario");
-    GXAI_t       *ai       = goomba->ai;
+    vec3 *goomba_velocity = &p_goomba->rigidbody->velocity;
 
-    // Are the goomba and Mario colliding?
-    if(dict_get(entity->rigidbody->collisions, "Mario"))
-    {
-        // Attack mode
-        ai->current_state = "ATTACK";
-    }
-    return;
+    // Set the Goomba's horizontal speed to -1 units / second, 
+    goomba_velocity->x = -1.f;
+}
+
+void goomba_state_attack ( GXEntity_t *p_goomba )
+{
+
+    // Damage Mario once
+    hurt_mario();
+
+    // Continue moving to the left
+    set_ai_state(p_ai, "RUN LEFT");
 }
 ```
 
+
+## Pre Update
+
+Now that one has working states, one can define under which circumstances those states should change. This means implementing a pre update function. In the case of the Goomba, one approach might look like this:
+
 ```c
-void goomba_state_attack ( GXEntity_t *goomba )
+// Forward declarations
+bool colliding_with_mario();
+
+void goomba_preupdate ( GXEntity_t *p_goomba )
 {
-    // Attack Mario
-    hurt_mario();
 
-    // Stop attacking
-    goomba->ai->current_state = "RUN LEFT";
+    // Initialized data
+    GXInstance_t *p_instance = g_get_active_instance();
+    GXAI_t       *p_ai       = p_goomba->ai;
+
+    // Are the Goomba and Mario colliding?
+    if( colliding_with_mario() == true )
+    {
+
+        // Attack mode
+        set_ai_state(p_ai, "ATTACK");
+    }
 }
+```
 
-void goomba_state_run_left ( GXEntity_t *goomba )
-{
-    // The goomba's location in memory
-    vec3 *goomba_location = &goomba->transform->location;
+## Setting up AI callbacks
+After implementing each state and preupdate, one can attach the state functions and pre update functions to the AI using the ```add_ai_state_callback()``` and ```set_ai_pre_update_callback()``` functions. This should be done before the game loop / scheduler starts, and after the AI has been loaded. You, reader, only need to set your callbacks once. You do not need to set them for every entity using your AI.  
 
-    // Move the goomba left
-    goomba_location->x -= 1;
-}
+```c
+// Initialize G10
+...
 
+void goomba_state_run_left ( GXEntity_t *p_goomba );
+void goomba_state_attack   ( GXEntity_t *p_goomba );
+void goomba_preupdate      ( GXEntity_t *p_goomba );
+
+...
+
+// Set up the Goomba AI
+add_ai_state_callback(p_ai, "ATTACK"  , &goomba_state_attack);
+add_ai_state_callback(p_ai, "RUN LEFT", &goomba_state_run_left);
+set_ai_pre_update_callback(p_ai, &goomba_preupdate);
+
+// Start the game
+...
+```
+
+You now know how to design and implement an AI using G10. 
+
+```
+Written by Jacob Smith
 ```
