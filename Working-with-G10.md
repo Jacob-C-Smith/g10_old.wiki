@@ -34,7 +34,7 @@ return 0;
 ```
 
 # Creating a scene
-*For information on creating a scene, please see [gxport](https://github.com/Jacob-C-Smith/gxport).*, or retrieve a demo scene from TODO
+*For information on creating a scene, please see [GPort](https://github.com/Jacob-C-Smith/gport).*, or retrieve a demo scene from [TODO]
 
 # Loading a scene
 Now that you have initialized G10, you can load a scene. 
