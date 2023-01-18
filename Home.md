@@ -8,7 +8,7 @@ G10 is a game engine for Windows, written in C with the Vulkan API, and SDL2. Th
 
  - Structure and consistency of G10
 ---
-## [Working with G10](./Working-with-G10)
+## [Working with G10](./wiki/Working-with-G10)
 
  - How do I make cool things with G10?
 ---
