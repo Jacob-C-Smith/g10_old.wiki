@@ -42,7 +42,7 @@ G10 is a game engine for Windows, written in C with the Vulkan API, and SDL2. Th
 
  - User Interface 
 ---
-## [AI](./wiki/AI)
+## [AI](./AI)
 
  - Working with the finite state machine
 ---
