@@ -36,7 +36,7 @@ G10 is a game engine for Windows, written in C with the Vulkan API, and SDL2. Th
 
  - Rigs, armatures, and poses
 ---
-## TODO: [Scheduler](./wiki/Scheduler)
+## [Scheduler](./wiki/Scheduler)
 
  - Leveraging multiple threads with the task scheduler
 ---
