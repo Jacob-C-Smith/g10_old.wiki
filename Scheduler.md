@@ -1,5 +1,3 @@
-# Scheduler
-
 > 1 [Background](#background)
 >
 >> 1.1 [A Simple Solution](#a-simple-solution)
