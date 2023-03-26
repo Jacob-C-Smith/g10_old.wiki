@@ -1,46 +1,46 @@
 G10 is a game engine for Windows, written in C with the Vulkan API, and SDL2. This wiki exists to provide documentation and practical advice for using this software. Refer to the following sections for guidance on 
 
-## TODO: [FAQ](./wiki/FAQ) 
+## TODO: [FAQ](./FAQ) 
 
  - Frequently Asked Questions about G10
 ---
-## TODO: [Coding conventions](./wiki/Coding-Conventions)
+## TODO: [Coding conventions](./Coding-Conventions)
 
  - Structure and consistency of G10
 ---
-## [Working with G10](./wiki/Working-with-G10)
+## [Working with G10](./Working-with-G10)
 
  - How do I make cool things with G10?
 ---
-## TODO: [Renderer](./wiki/Renderer)
+## TODO: [Renderer](./Renderer)
 
  - Customizing the renderer for different graphics capabilities.
 ---
-## TODO: [Input](./wiki/Input)
+## TODO: [Input](./Input)
 
  - Managing and responding to inputs.
 ---
-## TODO: [Physics](./wiki/Physics)
+## TODO: [Physics](./Physics)
 
  - Forces, collision, and dynamics
 ---
-## TODO: [Networking](./wiki/Networking)
+## TODO: [Networking](./Networking)
 
  - Implementing multiplayer code
 ---
-## TODO: [Audio](./wiki/Audio)
+## TODO: [Audio](./Audio)
 
  - Making sounds and playing music
 ---
-## TODO: [Animation](./wiki/Animation)
+## TODO: [Animation](./Animation)
 
  - Rigs, armatures, and poses
 ---
-## [Scheduler](./wiki/Scheduler)
+## [Scheduler](./Scheduler)
 
  - Leveraging multiple threads with the task scheduler
 ---
-## TODO: [UI](./wiki/UI)
+## TODO: [UI](./UI)
 
  - User Interface 
 ---
@@ -48,11 +48,11 @@ G10 is a game engine for Windows, written in C with the Vulkan API, and SDL2. Th
 
  - Working with the finite state machine
 ---
-## TODO: [Extending G10](./wiki/Extending-G10)
+## TODO: [Extending G10](./Extending-G10)
 
  - Adding more functionality to G10
 ---
-## TODO: [Discord](./wiki/Discord)
+## TODO: [Discord](./Discord)
 
  - Integrating Discord, the social platform
 ---
