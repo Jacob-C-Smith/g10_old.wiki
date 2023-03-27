@@ -273,18 +273,18 @@ Schedule schema can be found [here](https://raw.githubusercontent.com/Jacob-C-Sm
 
 | Name                  | Description                                                          | Progress | 
 |-----------------------|----------------------------------------------------------------------|----------|
-| Input                 | Update input and bind callbacks                                      | ☑️      |
+| Input                 | Update input and bind callbacks                                      | ✅      |
 | UI                    | Draw the user interface                                              | ❌      |
-| AI                    | Update all AIs in the context scene                                  | ☑️      |
-| Pre AI                | Preupdate all AIs in the context scene                               | ☑️      |
-| User Code             | Game logic                                                           | ☑️      |
+| AI                    | Update all AIs in the context scene                                  | ✅      |
+| Pre AI                | Preupdate all AIs in the context scene                               | ✅      |
+| User Code             | Game logic                                                           | ✅      |
 | Resolve Collisions    | Collision detection and resolution in the context scene              | 🚧      |
 | Update Forces         | Compute net force of all objects in the context scene                | 🚧      |
 | Move Objects          | Calculate displacement and rotation derivatives in the context scene | 🚧      |
 | Animation             | Update rigs and bones                                                | ❌      |
 | Render                | Render the (last) frame                                              | ✔️      |
 | Present               | Present the last frame when it is done rendering                     | ❌      |
-| Load Entity           | Load an entity from the instance's entity queue                      | ☑️      |
+| Load Entity           | Load an entity from the instance's entity queue                      | ✅      |
 | Load Light Probe      | Load a light probe from the instance's light probe queue             | ❌      |
 | Copy State            | Create work queues                                                   | ✔️      |
 | Server Recieve        | Recieve from the client                                              | 🚧      |
@@ -296,7 +296,7 @@ Schedule schema can be found [here](https://raw.githubusercontent.com/Jacob-C-Sm
 | Audio                 | Update the audio API                                                 | 🚧      |
 | Discord Callbacks     | Update the Discord API, if ```BUILD_G10_WITH_DISCORD``` is defined   | 🚧      |
 
-☑️ Task is completely implemented
+✅ Task is completely implemented
 ✔️ Task works, and is under development
 🚧 Task does not work, and is under development
 ❌ Task has not been attempted
