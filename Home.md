@@ -38,7 +38,7 @@ G10 is an open source cross-platform game engine, written in C with the Vulkan A
 ---
 ## [Scheduler](./Scheduler)
 
- - Leveraging multiple threads with the task scheduler
+ - Leverage multiple threads with the task scheduler
 ---
 ## TODO: [UI](./UI)
 
