@@ -1,6 +1,6 @@
 G10 is an open source cross-platform game engine, written in C and x64 assembly. G10 uses the Vulkan API and SDL2. This wiki exists to provide documentation and practical advice for using this software. Refer to the following sections for guidance on 
 
-## TODO: [FAQ](./FAQ) 
+## [FAQ](./FAQ) 
 
  - Frequently Asked Questions about G10
 ---
