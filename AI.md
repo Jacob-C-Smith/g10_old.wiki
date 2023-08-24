@@ -37,7 +37,7 @@ If you would like to, reader, you may try toconfigure an AI in your browser [rig
 
 When you have configured an AI to your liking, you may add to the entity, the AI object, or a path to a file containing the AI JSON on the filesystem. 
 
-Goomba.json :
+goomba entity.json :
 ```json
 {
     "$schema"       : "https://raw.githubusercontent.com/Jacob-C-Smith/G10-Schema/main/entity-schema.json",
