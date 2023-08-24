@@ -15,7 +15,7 @@
 >> 4.4 [Setting up AI callbakcs](#setting-up-ai-callbacks)
 
 # Observations
-The Goomba from the Mario franchise is an example of a video game AI. The Goomba can do two things. The Goomba can **walk to the left**, and the Goomba can **attack** the player. These actions can be thought of as states. The "run left" state will move the Goomba to the left. The "attack" state will damage the player, after which the Goomba will return to the "run left" state. For a more complicated example, one may observe the Grunt from the Halo franchise. The Grunt has many states. The Grunt can be idle, alert, sleeping, suicide bombing, attacking the player, or hiding. A Grunt may be in the "attack" state. If you kill the Elite who is leading the grunt, he will get scared, and enter the "hiding" state. A grunt may be in the "idle" state. If the grunt sees you, it may enter the "attack" state, and so on. It would appear that one can describe any automaton by describing its states, and under which circumstances they will change. This abstraction is as simple as it is powerful.
+The Goomba from the Mario franchise is an example of a video game AI. The Goomba can do two things. The Goomba can **walk to the left**, and the Goomba can **attack** the player. These actions can be thought of as states. The "running left" state will move the Goomba to the left. The "attack" state will damage the player, after which the Goomba will return to the "running left" state. For a more complicated example, one may observe the Grunt from the Halo franchise. The Grunt has many states. The Grunt can be idle, alert, sleeping, suicide bombing, attacking the player, or hiding. A Grunt may be in the "attack" state. If you kill the Elite who is leading the grunt, he will get scared, and enter the "hiding" state. A grunt may be in the "idle" state. If the grunt sees you, it may enter the "attack" state, and so on. It would appear that one can describe any automaton by describing its states, and under which circumstances they will change. This abstraction is as simple as it is powerful.
 
 # Making descriptions from observations
 Using the AI Schema, one can define each state of the AI, and what state the AI will start in. In the case of a Goomba, one might produce something like this.
@@ -76,10 +76,8 @@ GXInstance_t *p_instance  = g_get_active_instance();
 GXAI_t       *p_ai        = g_find_ai(p_instance, "Goomba AI");
 ```
 
-The pointer to the AI will be useful in a moment.
-
 ## Writing state functions
-With a pointer to the AI, one can start to implement states and preupdate functions. Continuing with the Goomba example, one might implement the "RUN LEFT" and "ATTACK" states like so:
+With a pointer to the AI, one can start to implement states and preupdate functions. Continuing with the Goomba example, one might implement the "running left" and "attack" states like so:
 
 ```c
 
@@ -103,7 +101,7 @@ void goomba_state_attack ( GXEntity_t *p_goomba )
     hurt_mario();
 
     // Continue moving to the left
-    set_ai_state(p_ai, "RUN LEFT");
+    set_ai_state(p_ai, "running left");
 }
 ```
 
@@ -127,8 +125,8 @@ void goomba_preupdate ( GXEntity_t *p_goomba )
     if( colliding_with_mario() == true )
     {
 
-        // Attack mode
-        set_ai_state(p_ai, "ATTACK");
+        // Attack state
+        set_ai_state(p_ai, "attack");
     }
 }
 ```
@@ -147,8 +145,8 @@ void goomba_preupdate      ( GXEntity_t *p_goomba );
 ...
 
 // Set up the Goomba AI
-add_ai_state_callback(p_ai, "ATTACK"  , &goomba_state_attack);
-add_ai_state_callback(p_ai, "RUN LEFT", &goomba_state_run_left);
+add_ai_state_callback(p_ai, "attack"  , &goomba_state_attack);
+add_ai_state_callback(p_ai, "running left", &goomba_state_run_left);
 set_ai_pre_update_callback(p_ai, &goomba_preupdate);
 
 // Start the game
