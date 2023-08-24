@@ -53,7 +53,7 @@ Goomba.json :
 # AI tool
 I've written a standalone UI application for working with AI's. 
 
-You can download that [here] (https://g10.app/utilities/ai-tool/) and it looks like this
+You can download that [here](https://g10.app/utilities/ai-tool/) and it looks like this
 
 ![](https://g10.app/utilities/ai-tool/ai-tool-use.png)
 
